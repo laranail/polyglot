@@ -131,18 +131,29 @@ final class PolyglotFake
     private function resolve(Call $call): CallResult
     {
         if (is_callable($this->responses)) {
-            return ($this->responses)($call);
+            return $this->normalise(($this->responses)($call));
         }
 
         foreach ($this->responses as $pattern => $response) {
             if ($this->matches($pattern, $call->target)) {
-                return $response instanceof CallResult
-                    ? $response
-                    : CallResult::ok(is_array($response) ? $response : ['value' => $response]);
+                return $this->normalise($response);
             }
         }
 
         return CallResult::ok();
+    }
+
+    /**
+     * A configured response may already be a CallResult, an array of payload fields, or a bare
+     * value. The callable form declares `callable(Call): CallResult`, but `is_callable()` cannot
+     * narrow it: the other arm of the union is `array<string, mixed>`, and an array can itself be
+     * callable, so the declared return type is lost and every path has to be made concrete here.
+     */
+    private function normalise(mixed $response): CallResult
+    {
+        return $response instanceof CallResult
+            ? $response
+            : CallResult::ok(is_array($response) ? $response : ['value' => $response]);
     }
 
     /**
