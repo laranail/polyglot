@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The README sent vulnerability reports to `opensource@simtabi.com`, the community inbox. It now names
+  `security@simtabi.com`, the dedicated disclosure address.
 - **The process-transport CI job still found no tests, and the dist check still named the old
   config path.** Two leftovers from the rename, pulling in opposite directions:
   `RealInterpreterTest` carried `#[Group('polyglot')]` while `phpunit.xml`, the workflow,

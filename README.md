@@ -89,12 +89,12 @@ guard is written down in [docs/security.md](docs/security.md). The short version
 - Callbacks need a valid HMAC over the raw body, a fresh timestamp, **and** an
   unused delivery id. A timestamp window alone does not stop replay.
 
-Report vulnerabilities per [SECURITY.md](SECURITY.md) (opensource@simtabi.com).
+Report vulnerabilities per [SECURITY.md](SECURITY.md) (security@simtabi.com).
 
 ## Contributing & security
 
 Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities per
-[SECURITY.md](SECURITY.md) (opensource@simtabi.com); participation follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+[SECURITY.md](SECURITY.md) (security@simtabi.com); participation follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
