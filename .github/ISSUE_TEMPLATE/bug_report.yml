@@ -7,7 +7,7 @@ body:
       value: |
         For anything that looks like a security issue — a way to run code outside
         the allow-list, a secret in a log, an accepted forged callback — do not
-        open an issue. Email opensource@simtabi.com.
+        open an issue. Email security@simtabi.com.
   - type: input
     id: version
     attributes:
